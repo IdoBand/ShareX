@@ -1706,6 +1706,7 @@ public class EditorInputController
         ApplyShadowOptions(textAnnotation, vm);
 
         var textBox = textAnnotation.CreateCreationTextEditor(brush);
+        vm.TrackTextEditor(textBox);
 
         Canvas.SetLeft(textBox, _startPoint.X);
         Canvas.SetTop(textBox, _startPoint.Y);

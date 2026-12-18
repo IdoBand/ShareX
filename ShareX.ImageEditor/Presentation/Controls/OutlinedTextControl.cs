@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -60,6 +60,26 @@ namespace ShareX.ImageEditor.Presentation.Controls
             ClipToBounds = true;
         }
 
+        private static FormattedText FormatText(TextAnnotation annotation)
+        {
+            var typeface = new Typeface(
+                annotation.FontFamily,
+                annotation.IsItalic ? FontStyle.Italic : FontStyle.Normal,
+                annotation.IsBold ? FontWeight.Bold : FontWeight.Normal);
+
+            string text = annotation.Text;
+            var direction = annotation.TextDirection;
+            if (direction == FlowDirection.RightToLeft)
+            {
+                // Keep trailing punctuation on the paragraph side of a final LTR run in
+                // FormattedText.BuildGeometry. The mark is never stored in the annotation.
+                text = text.ReplaceLineEndings("\u200F\n") + "\u200F";
+            }
+
+            return new FormattedText(text, CultureInfo.CurrentUICulture, direction,
+                typeface, annotation.FontSize, Brushes.Black);
+        }
+
         internal static Size MeasureNaturalSize(TextAnnotation annotation)
         {
             if (annotation == null || string.IsNullOrEmpty(annotation.Text))
@@ -67,18 +87,7 @@ namespace ShareX.ImageEditor.Presentation.Controls
                 return new Size(0, 0);
             }
 
-            var typeface = new Typeface(
-                annotation.FontFamily,
-                annotation.IsItalic ? FontStyle.Italic : FontStyle.Normal,
-                annotation.IsBold ? FontWeight.Bold : FontWeight.Normal);
-
-            var formattedText = new FormattedText(
-                annotation.Text,
-                CultureInfo.CurrentUICulture,
-                FlowDirection.LeftToRight,
-                typeface,
-                annotation.FontSize,
-                Brushes.Black);
+            var formattedText = FormatText(annotation);
 
             double strokePadding = annotation.StrokeWidth;
             double padding = TextPadding * 2;
@@ -97,23 +106,11 @@ namespace ShareX.ImageEditor.Presentation.Controls
 
             if (Annotation == null || string.IsNullOrEmpty(Annotation.Text)) return;
 
-            var typeface = new Typeface(
-                Annotation.FontFamily,
-                Annotation.IsItalic ? FontStyle.Italic : FontStyle.Normal,
-                Annotation.IsBold ? FontWeight.Bold : FontWeight.Normal);
-
             double strokePadding = Annotation.StrokeWidth;
             double horizontalPadding = TextPadding + strokePadding;
             double verticalPadding = TextPadding + strokePadding;
             double maxTextWidth = Math.Max(0, Bounds.Width - (horizontalPadding * 2));
-
-            var formattedText = new FormattedText(
-                Annotation.Text,
-                CultureInfo.CurrentUICulture,
-                FlowDirection.LeftToRight,
-                typeface,
-                Annotation.FontSize,
-                Brushes.Black); // Avalonia requires a brush to properly construct text extents in some backends
+            var formattedText = FormatText(Annotation);
 
             if (maxTextWidth > 0)
             {
@@ -122,7 +119,6 @@ namespace ShareX.ImageEditor.Presentation.Controls
 
             formattedText.TextAlignment = TextHorizontalAlignmentHelper.ToAvaloniaTextAlignment(Annotation.HorizontalAlignment);
 
-            double textWidth = formattedText.Width;
             double textHeight = formattedText.Height;
             double originX = horizontalPadding;
             double originY = Math.Max(verticalPadding, (Bounds.Height - textHeight) / 2.0);
@@ -176,18 +172,7 @@ namespace ShareX.ImageEditor.Presentation.Controls
                 return new Size(0, 0);
             }
 
-            var typeface = new Typeface(
-                Annotation.FontFamily,
-                Annotation.IsItalic ? FontStyle.Italic : FontStyle.Normal,
-                Annotation.IsBold ? FontWeight.Bold : FontWeight.Normal);
-
-            var formattedText = new FormattedText(
-                Annotation.Text,
-                CultureInfo.CurrentUICulture,
-                FlowDirection.LeftToRight,
-                typeface,
-                Annotation.FontSize,
-                Brushes.Black);
+            var formattedText = FormatText(Annotation);
 
             double strokePadding = Annotation.StrokeWidth;
             double padding = TextPadding * 2;

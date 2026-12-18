@@ -114,6 +114,9 @@
   <data name="AnnotationToolbar_Thickness" xml:space="preserve">
     <value>太さ</value>
   </data>
+  <data name="AnnotationToolbar_ToggleTextDirection" xml:space="preserve">
+    <value>テキストの方向を切り替える (LTR / RTL)</value>
+  </data>
   <data name="AnnotationToolbar_Togglebold" xml:space="preserve">
     <value>太字を切り替え</value>
   </data>

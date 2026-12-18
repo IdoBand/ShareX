@@ -114,6 +114,9 @@
   <data name="AnnotationToolbar_Thickness" xml:space="preserve">
     <value>두께</value>
   </data>
+  <data name="AnnotationToolbar_ToggleTextDirection" xml:space="preserve">
+    <value>텍스트 방향 전환 (LTR / RTL)</value>
+  </data>
   <data name="AnnotationToolbar_Togglebold" xml:space="preserve">
     <value>굵게 전환</value>
   </data>

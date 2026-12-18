@@ -114,6 +114,9 @@
   <data name="AnnotationToolbar_Thickness" xml:space="preserve">
     <value>ضخامت</value>
   </data>
+  <data name="AnnotationToolbar_ToggleTextDirection" xml:space="preserve">
+    <value>تغییر جهت متن (LTR / RTL)</value>
+  </data>
   <data name="AnnotationToolbar_Togglebold" xml:space="preserve">
     <value>تغییر حالت پررنگ</value>
   </data>

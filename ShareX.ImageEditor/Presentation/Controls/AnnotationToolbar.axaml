@@ -464,6 +464,20 @@
                                                                     IsVisible="{Binding ShowTextHorizontalAlignment}"
                                                                     ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_Horizontalalignment}"/>
 
+                    <Button x:Name="TextDirectionButton" Classes="toolbar-button"
+                            Focusable="False"
+                            Classes.active="{Binding IsTextRightToLeft}"
+                            Command="{Binding ToggleTextDirectionCommand}"
+                            IsVisible="{Binding ShowTextDirection}"
+                            IsEnabled="{Binding CanToggleTextDirection}"
+                            AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_ToggleTextDirection}"
+                            ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_ToggleTextDirection}">
+                        <Grid>
+                            <iconControls:IconPresenter Icon="{x:Static icons:ImageEditorIcons.TextLtr}" IsVisible="{Binding !IsTextRightToLeft}"/>
+                            <iconControls:IconPresenter Icon="{x:Static icons:ImageEditorIcons.TextRtl}" IsVisible="{Binding IsTextRightToLeft}"/>
+                        </Grid>
+                    </Button>
+
                     <controls:ArrowStylePickerDropdown x:Name="ArrowStylePicker"
                                                        ArrowStyleOptions="{Binding AvailableArrowStyles}"
                                                        SelectedArrowStyle="{Binding SelectedArrowStyle, Mode=TwoWay}"

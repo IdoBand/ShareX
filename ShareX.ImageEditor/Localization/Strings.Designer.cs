@@ -2525,5 +2525,10 @@ namespace ShareX.ImageEditor.Localization {
                 return ResourceManager.GetString("ToolbarCustomizationDialogView_SpacerWidth", resourceCulture);
             }
         }
+        public static string AnnotationToolbar_ToggleTextDirection {
+            get {
+                return ResourceManager.GetString("AnnotationToolbar_ToggleTextDirection", resourceCulture);
+            }
+        }
     }
 }

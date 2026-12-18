@@ -92,6 +92,10 @@ public interface IAnnotationToolbarAdapter : INotifyPropertyChanged
     bool ShowStepStartNumber { get; }
     bool ShowStepType { get; }
     bool ShowTextHorizontalAlignment { get; }
+    bool ShowTextDirection { get; }
+    bool CanToggleTextDirection { get; }
+    bool IsTextRightToLeft { get; }
+    ICommand ToggleTextDirectionCommand { get; }
     bool ShowFontFamily { get; }
     bool ShowBorderStyle { get; }
     bool ShowArrowStyle { get; }

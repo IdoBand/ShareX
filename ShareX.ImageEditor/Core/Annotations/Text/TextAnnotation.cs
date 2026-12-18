@@ -38,6 +38,8 @@ public partial class TextAnnotation : Annotation
     /// </summary>
     public string Text { get; set; } = string.Empty;
 
+    public bool IsRightToLeft { get; set; }
+
     /// <summary>
     /// Text body color
     /// </summary>

@@ -23,7 +23,9 @@
 
 #endregion License Information (GPL v3)
 
+using Avalonia.Controls;
 using Avalonia.Media;
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ShareX.ImageEditor.Core.Annotations;
 using ShareX.ImageEditor.Integration;
@@ -927,6 +929,55 @@ namespace ShareX.ImageEditor.Presentation.ViewModels
 
         public bool ShowStepType => ActiveTool == EditorTool.Step;
 
+        private TextBox? _activeTextEditor;
+
+        private TextAnnotation? DirectionTarget =>
+            _activeTextEditor?.Tag as TextAnnotation ?? SelectedAnnotation as TextAnnotation;
+
+        public bool ShowTextDirection => ActiveTool == EditorTool.Text ||
+            (ActiveTool == EditorTool.Select && DirectionTarget != null);
+
+        public bool CanToggleTextDirection => DirectionTarget != null;
+
+        public bool IsTextRightToLeft => DirectionTarget?.IsRightToLeft == true;
+
+        internal void TrackTextEditor(TextBox editor)
+        {
+            _activeTextEditor = editor;
+            editor.DetachedFromVisualTree += OnDetached;
+            NotifyTextDirection();
+
+            void OnDetached(object? sender, Avalonia.VisualTreeAttachmentEventArgs args)
+            {
+                editor.DetachedFromVisualTree -= OnDetached;
+                if (_activeTextEditor == editor)
+                {
+                    _activeTextEditor = null;
+                    NotifyTextDirection();
+                }
+            }
+        }
+
+        private void NotifyTextDirection()
+        {
+            OnPropertyChanged(nameof(ShowTextDirection));
+            OnPropertyChanged(nameof(CanToggleTextDirection));
+            OnPropertyChanged(nameof(IsTextRightToLeft));
+        }
+
+        [RelayCommand]
+        private void ToggleTextDirection()
+        {
+            if (DirectionTarget is not { } annotation) return;
+
+            annotation.IsRightToLeft = !annotation.IsRightToLeft;
+            if (_activeTextEditor != null)
+            {
+                annotation.UpdateTextDirection(_activeTextEditor);
+            }
+            OnPropertyChanged(nameof(IsTextRightToLeft));
+        }
+
         public bool ShowTextHorizontalAlignment => ActiveTool switch
         {
             EditorTool.Text or EditorTool.SpeechBalloon => true,
@@ -1147,6 +1198,7 @@ namespace ShareX.ImageEditor.Presentation.ViewModels
             OnPropertyChanged(nameof(ShowStepStartNumber));
             OnPropertyChanged(nameof(ShowStepType));
             OnPropertyChanged(nameof(ShowTextHorizontalAlignment));
+            NotifyTextDirection();
             OnPropertyChanged(nameof(ShowFontFamily));
             OnPropertyChanged(nameof(ShowBorderStyle));
             OnPropertyChanged(nameof(ShowArrowStyle));

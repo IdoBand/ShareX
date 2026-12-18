@@ -114,6 +114,9 @@
   <data name="AnnotationToolbar_Thickness" xml:space="preserve">
     <value>Spessore</value>
   </data>
+  <data name="AnnotationToolbar_ToggleTextDirection" xml:space="preserve">
+    <value>Cambia direzione del testo (LTR / RTL)</value>
+  </data>
   <data name="AnnotationToolbar_Togglebold" xml:space="preserve">
     <value>Attiva/disattiva grassetto</value>
   </data>

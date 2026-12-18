@@ -114,6 +114,9 @@
   <data name="AnnotationToolbar_Thickness" xml:space="preserve">
     <value>मोटाई</value>
   </data>
+  <data name="AnnotationToolbar_ToggleTextDirection" xml:space="preserve">
+    <value>टेक्स्ट की दिशा बदलें (LTR / RTL)</value>
+  </data>
   <data name="AnnotationToolbar_Togglebold" xml:space="preserve">
     <value>बोल्ड बदलें</value>
   </data>

@@ -611,7 +611,8 @@ namespace ShareX.ImageEditor.Presentation.Views
 
                 if (FindActiveTextEditor(textAnnotation) is TextBox textEditor)
                 {
-                    ApplyTextHorizontalAlignment(textEditor, alignment);
+                    textEditor.TextAlignment = TextHorizontalAlignmentHelper.ToAvaloniaTextAlignment(alignment);
+                    textAnnotation.ApplyEditorAlignment(textEditor);
                 }
             }
             else if (selected?.Tag is SpeechBalloonAnnotation balloonAnnotation)

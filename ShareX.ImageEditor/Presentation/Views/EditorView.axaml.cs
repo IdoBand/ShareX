@@ -690,6 +690,12 @@ namespace ShareX.ImageEditor.Presentation.Views
                 {
                     vm.RecalculateNumberCounter(_editorCore.Annotations);
                 }
+                else if (e.PropertyName == nameof(MainViewModel.IsTextRightToLeft) &&
+                    _selectionController.SelectedShape is OutlinedTextControl textControl)
+                {
+                    textControl.InvalidateMeasure();
+                    textControl.InvalidateVisual();
+                }
                 else if (e.PropertyName == nameof(MainViewModel.SelectedTextHorizontalAlignment))
                 {
                     ApplySelectedTextHorizontalAlignment(vm.SelectedTextHorizontalAlignment);

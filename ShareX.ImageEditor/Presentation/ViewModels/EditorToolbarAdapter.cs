@@ -284,6 +284,10 @@ public sealed class EditorToolbarAdapter : IAnnotationToolbarAdapter, IDisposabl
     public bool ShowStepType => _viewModel.ShowStepType;
 
     public bool ShowTextHorizontalAlignment => _viewModel.ShowTextHorizontalAlignment;
+    public bool ShowTextDirection => _viewModel.ShowTextDirection;
+    public bool CanToggleTextDirection => _viewModel.CanToggleTextDirection;
+    public bool IsTextRightToLeft => _viewModel.IsTextRightToLeft;
+    public ICommand ToggleTextDirectionCommand => _viewModel.ToggleTextDirectionCommand;
 
     public bool ShowFontFamily => _viewModel.ShowFontFamily;
 

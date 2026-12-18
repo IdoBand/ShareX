@@ -34,6 +34,28 @@ namespace ShareX.ImageEditor.Core.Annotations;
 
 public partial class TextAnnotation
 {
+    internal FlowDirection TextDirection => IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+
+    internal void UpdateTextDirection(TextBox textBox)
+    {
+        textBox.FlowDirection = TextDirection;
+        ApplyEditorAlignment(textBox);
+    }
+
+    internal void ApplyEditorAlignment(TextBox textBox)
+    {
+        // Avalonia mirrors the content host in RTL. Keep the toolbar's alignment physical.
+        var alignment = TextHorizontalAlignmentHelper.ToHorizontalContentAlignment(HorizontalAlignment);
+        textBox.HorizontalContentAlignment = textBox.FlowDirection == FlowDirection.RightToLeft
+            ? alignment switch
+            {
+                Avalonia.Layout.HorizontalAlignment.Left => Avalonia.Layout.HorizontalAlignment.Right,
+                Avalonia.Layout.HorizontalAlignment.Right => Avalonia.Layout.HorizontalAlignment.Left,
+                _ => alignment
+            }
+            : alignment;
+    }
+
     internal TextBox CreateCreationTextEditor(SolidColorBrush brush)
     {
         var textBrush = Avalonia.Media.Color.TryParse(TextColor, out var c) ? new SolidColorBrush(c) : brush;
@@ -48,7 +70,6 @@ public partial class TextAnnotation
             FontWeight = IsBold ? Avalonia.Media.FontWeight.Bold : Avalonia.Media.FontWeight.Normal,
             FontStyle = IsItalic ? Avalonia.Media.FontStyle.Italic : Avalonia.Media.FontStyle.Normal,
             TextAlignment = TextHorizontalAlignmentHelper.ToAvaloniaTextAlignment(HorizontalAlignment),
-            HorizontalContentAlignment = TextHorizontalAlignmentHelper.ToHorizontalContentAlignment(HorizontalAlignment),
             VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center,
             Text = string.Empty,
             Padding = new Thickness(4),
@@ -57,6 +78,7 @@ public partial class TextAnnotation
             MinWidth = 0
         };
 
+        UpdateTextDirection(textBox);
         SetTransparentEditorBackground(textBox);
 
         if (ShadowEnabled)
@@ -110,13 +132,13 @@ public partial class TextAnnotation
             Padding = new Thickness(4),
             AcceptsReturn = false,
             TextAlignment = TextHorizontalAlignmentHelper.ToAvaloniaTextAlignment(HorizontalAlignment),
-            HorizontalContentAlignment = TextHorizontalAlignmentHelper.ToHorizontalContentAlignment(HorizontalAlignment),
             VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Center,
             TextWrapping = TextWrapping.Wrap,
             MinWidth = 20,
             Tag = this
         };
 
+        UpdateTextDirection(textBox);
         SetTransparentEditorBackground(textBox);
 
         // Apply rotation to make editing match display

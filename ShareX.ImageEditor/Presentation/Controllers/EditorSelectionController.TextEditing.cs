@@ -31,6 +31,7 @@ using ShareX.ImageEditor.Core.Annotations;
 using ShareX.ImageEditor.Presentation.Controls;
 using ShareX.ImageEditor.Presentation.Helpers;
 using ShareX.ImageEditor.Presentation.Rendering;
+using ShareX.ImageEditor.Presentation.ViewModels;
 using SkiaSharp;
 
 namespace ShareX.ImageEditor.Presentation.Controllers;
@@ -215,6 +216,7 @@ public partial class EditorSelectionController
 
         var textBox = annotation.CreateTextEditor();
 
+        (_view.DataContext as MainViewModel)?.TrackTextEditor(textBox);
         var annotationBounds = annotation.GetBounds();
         Canvas.SetLeft(textBox, ToOverlayCoordinate(annotationBounds.Left));
         Canvas.SetTop(textBox, ToOverlayCoordinate(annotationBounds.Top));
